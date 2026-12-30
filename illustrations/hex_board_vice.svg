@@ -6832,6 +6832,72 @@
 <path d="M1006.64,904.71 Q1008.30,900.67 1006.94,896.92" stroke="#3E8A55" stroke-width="2.62" stroke-linecap="round" fill="none"/>
 <path d="M1006.64,904.71 Q1010.83,903.48 1012.92,900.09" stroke="#3E8A55" stroke-width="2.62" stroke-linecap="round" fill="none"/>
 <circle cx="1006.64" cy="904.71" r="1.56" fill="#C9874A"/>
+<g transform="translate(1024.00,930.29) scale(0.8454)">
+<polygon points="63.00,0.00 31.50,54.56 -31.50,54.56 -63.00,0.00 -31.50,-54.56 31.50,-54.56" fill="#6EE0A6" />
+<rect x="-50" y="-29" width="100" height="58" rx="4" fill="#000" opacity="0.18" transform="translate(4,5)"/>
+<rect x="-50" y="-29" width="100" height="58" rx="4" fill="#FF8FB8"/>
+<rect x="-37" y="-17" width="74" height="34" fill="#18BFD6"/>
+<path d="M-37,-17 H37 V17 H-37 Z M-37,-12.8 H37 M-37,12.8 H37 M-20,-12.8 V12.8 M20,-12.8 V12.8 M-20,0 H20 M-37,0 h2 M37,0 h-2" fill="none" stroke="#fff" stroke-width="1.1"/>
+<line x1="0" y1="-20" x2="0" y2="20" stroke="#000" stroke-opacity="0.25" stroke-width="2" transform="translate(1.5,1.5)"/>
+<line x1="0" y1="-20" x2="0" y2="20" stroke="#FBF7EE" stroke-width="1.6" stroke-dasharray="1.2 0.8"/>
+<circle cx="0" cy="-20" r="1.6" fill="#2B0F4C"/><circle cx="0" cy="20" r="1.6" fill="#2B0F4C"/>
+<rect x="-50" y="-29" width="100" height="58" rx="4" fill="none" stroke="#FF2E97" stroke-width="4" opacity="0.35"/>
+<rect x="-50" y="-29" width="100" height="58" rx="4" fill="none" stroke="#00F0FF" stroke-width="1.2"/>
+<circle cx="-50" cy="-29" r="6" fill="#FFE600" opacity="0.35"/><circle cx="-50" cy="-29" r="2.4" fill="#FFF7B0"/>
+<circle cx="50" cy="-29" r="6" fill="#FFE600" opacity="0.35"/><circle cx="50" cy="-29" r="2.4" fill="#FFF7B0"/>
+<circle cx="-50" cy="29" r="6" fill="#FFE600" opacity="0.35"/><circle cx="-50" cy="29" r="2.4" fill="#FFF7B0"/>
+<circle cx="50" cy="29" r="6" fill="#FFE600" opacity="0.35"/><circle cx="50" cy="29" r="2.4" fill="#FFF7B0"/>
+<ellipse cx="-25" cy="8" rx="3.4" ry="2.4" fill="#000" opacity="0.25"/>
+<ellipse cx="-27" cy="6" rx="3.4" ry="2.6" fill="#FFFFFF"/>
+<circle cx="-27" cy="6" r="1.6" fill="#8B5A3C"/>
+<line x1="-27" y1="6" x2="-23" y2="3" stroke="#2B0F4C" stroke-width="0.9"/>
+<ellipse cx="-21.5" cy="2" rx="2" ry="1.4" fill="none" stroke="#2B0F4C" stroke-width="0.8"/>
+<ellipse cx="28" cy="-5" rx="3.4" ry="2.4" fill="#000" opacity="0.25"/>
+<ellipse cx="26" cy="-7" rx="3.4" ry="2.6" fill="#FFE600"/>
+<circle cx="26" cy="-7" r="1.6" fill="#8B5A3C"/>
+<line x1="26" y1="-7" x2="22" y2="-10" stroke="#2B0F4C" stroke-width="0.9"/>
+<ellipse cx="20.5" cy="-11" rx="2" ry="1.4" fill="none" stroke="#2B0F4C" stroke-width="0.8"/>
+<path d="M-18,3 Q-4,-6 8,-4" fill="none" stroke="#F9F871" stroke-width="0.8" stroke-dasharray="1.5 1.5" opacity="0.9"/>
+<circle cx="9" cy="-4" r="1.5" fill="#F9F871" stroke="#9AA400" stroke-width="0.4"/>
+<rect x="-58" y="-5" width="8" height="10" rx="1" fill="#C9874A"/>
+<rect x="50" y="-5" width="8" height="10" rx="1" fill="#C9874A"/>
+</g>
+<ellipse cx="993.20" cy="900.04" rx="6.04" ry="4.95" fill="#000" opacity="0.15"/>
+<path d="M990.45,896.74 Q992.01,900.26 995.22,901.69" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q988.67,900.15 989.55,903.55" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q986.68,897.47 984.57,900.28" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q987.53,894.24 984.02,894.35" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q990.58,892.90 988.31,890.21" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q993.54,894.44 994.22,891.00" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,896.74 Q994.17,897.72 997.29,896.10" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<circle cx="990.45" cy="896.74" r="1.37" fill="#C9874A"/>
+<ellipse cx="993.20" cy="967.13" rx="6.04" ry="4.95" fill="#000" opacity="0.15"/>
+<path d="M990.45,963.83 Q992.24,967.24 995.54,968.45" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q988.91,967.35 990.01,970.69" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q986.74,964.82 984.82,967.76" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q987.37,961.54 983.87,961.87" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q990.32,959.99 987.88,957.46" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q993.38,961.33 993.83,957.85" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M990.45,963.83 Q994.23,964.56 997.24,962.74" stroke="#1FA37A" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<circle cx="990.45" cy="963.83" r="1.37" fill="#C9874A"/>
+<ellipse cx="1060.29" cy="900.04" rx="6.04" ry="4.95" fill="#000" opacity="0.15"/>
+<path d="M1057.55,896.74 Q1059.66,899.96 1063.05,900.84" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1056.35,900.39 1057.77,903.61" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1053.94,898.08 1052.32,901.20" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1054.25,894.76 1050.80,895.43" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1057.04,892.93 1054.36,890.65" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1060.21,893.97 1060.32,890.46" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,896.74 Q1061.38,897.10 1064.19,894.99" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<circle cx="1057.55" cy="896.74" r="1.37" fill="#C9874A"/>
+<ellipse cx="1060.29" cy="967.13" rx="6.04" ry="4.95" fill="#000" opacity="0.15"/>
+<path d="M1057.55,963.83 Q1058.47,967.57 1061.38,969.53" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1055.20,966.88 1055.48,970.38" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1053.70,963.90 1051.14,966.30" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1055.09,960.87 1051.62,960.36" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1058.33,960.07 1056.56,957.03" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1060.98,962.10 1062.25,958.82" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<path d="M1057.55,963.83 Q1061.04,965.44 1064.39,964.38" stroke="#25B888" stroke-width="2.31" stroke-linecap="round" fill="none"/>
+<circle cx="1057.55" cy="963.83" r="1.37" fill="#C9874A"/>
 <g transform="translate(780.52,602.29) scale(0.8454)">
 <polygon points="63.00,0.00 31.50,54.56 -31.50,54.56 -63.00,0.00 -31.50,-54.56 31.50,-54.56" fill="#FFE3B0" />
 <polygon points="50.00,0.00 25.00,43.30 -25.00,43.30 -50.00,0.00 -25.00,-43.30 25.00,-43.30" fill="#6EE0A6" />
@@ -6848,22 +6914,22 @@
 <polygon points="6.00,0.00 3.00,5.20 -3.00,5.20 -6.00,0.00 -3.00,-5.20 3.00,-5.20" fill="#FFD166" />
 <polygon points="2.50,0.00 1.25,2.17 -1.25,2.17 -2.50,0.00 -1.25,-2.17 1.25,-2.17" fill="#fff" />
 <ellipse cx="-26.50" cy="22.20" rx="7.70" ry="6.30" fill="#000" opacity="0.15"/>
-<path d="M-30.00,18.00 Q-28.02,22.48 -23.93,24.31" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-32.27,22.34 -31.15,26.67" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-34.81,18.93 -37.50,22.51" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-33.73,14.82 -38.20,14.95" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-29.84,13.10 -32.73,9.69" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-26.07,15.07 -25.20,10.68" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,18.00 Q-25.26,19.25 -21.29,17.19" stroke="#1FA37A" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-25.97,20.79 -21.54,20.22" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-29.67,22.89 -26.46,26.00" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-33.62,21.30 -34.05,25.76" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-34.84,17.23 -38.59,19.67" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-32.42,13.74 -36.66,12.33" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-28.17,13.45 -29.72,9.25" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,18.00 Q-25.31,16.59 -22.99,12.77" stroke="#25B888" stroke-width="2.94" stroke-linecap="round" fill="none"/>
 <circle cx="-30.00" cy="18.00" r="1.75" fill="#C9874A"/>
 <ellipse cx="31.00" cy="27.60" rx="6.60" ry="5.40" fill="#000" opacity="0.15"/>
-<path d="M28.00,24.00 Q29.95,27.72 33.55,29.04" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q26.31,27.84 27.52,31.48" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q23.94,25.07 21.85,28.29" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q24.63,21.50 20.81,21.86" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q27.86,19.80 25.19,17.05" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q31.19,21.27 31.68,17.47" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M28.00,24.00 Q32.12,24.79 35.40,22.81" stroke="#1FA37A" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q31.26,26.64 35.09,26.43" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q27.97,28.20 30.52,31.06" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q24.70,26.60 24.05,30.38" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q23.91,23.04 20.55,24.89" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q26.20,20.20 22.66,18.73" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q29.85,20.23 28.79,16.54" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M28.00,24.00 Q32.10,23.09 34.33,19.97" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
 <circle cx="28.00" cy="24.00" r="1.50" fill="#C9874A"/>
 </g>
 <g transform="translate(780.52,1445.71) scale(0.8454)">
@@ -6913,22 +6979,22 @@
 <polygon points="7.00,-28.52 20.00,-6.00 5.00,-6.00 -0.50,-15.53" fill="#d8684e" />
 <polygon points="4.00,-6.00 -1.00,2.66 -11.00,2.66 -16.00,-6.00 -11.00,-14.66 -1.00,-14.66" fill="#4FE3E8" stroke="#fff" stroke-width="1.5"/>
 <ellipse cx="30.00" cy="24.80" rx="8.80" ry="7.20" fill="#000" opacity="0.15"/>
-<path d="M26.00,20.00 Q29.07,24.68 34.02,25.98" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q24.25,25.32 26.33,29.99" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q20.75,21.95 18.39,26.49" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q21.20,17.11 16.18,18.10" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q25.27,14.45 21.37,11.14" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q29.88,15.96 30.04,10.85" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
-<path d="M26.00,20.00 Q31.58,20.52 35.67,17.46" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q29.02,24.71 33.96,26.06" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q24.20,25.30 26.23,30.00" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q20.73,21.90 18.32,26.41" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q21.23,17.06 16.20,18.00" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q25.32,14.44 21.46,11.09" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q29.92,16.00 30.13,10.89" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
+<path d="M26.00,20.00 Q31.57,20.58 35.70,17.56" stroke="#25B888" stroke-width="3.36" stroke-linecap="round" fill="none"/>
 <circle cx="26.00" cy="20.00" r="2.00" fill="#C9874A"/>
 <ellipse cx="-27.00" cy="29.60" rx="6.60" ry="5.40" fill="#000" opacity="0.15"/>
-<path d="M-30.00,26.00 Q-28.99,30.08 -25.81,32.22" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-32.56,29.33 -32.25,33.15" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-34.20,26.08 -37.00,28.70" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-32.68,22.76 -36.47,22.21" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-29.14,21.89 -31.07,18.58" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-26.25,24.11 -24.87,20.53" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
-<path d="M-30.00,26.00 Q-26.18,27.75 -22.52,26.60" stroke="#25B888" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-27.98,29.68 -24.36,30.94" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-31.62,29.87 -30.35,33.49" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-34.04,27.15 -36.07,30.40" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-33.42,23.56 -37.23,24.00" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-30.22,21.81 -32.94,19.10" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-26.86,23.21 -26.44,19.40" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
+<path d="M-30.00,26.00 Q-25.86,26.72 -22.62,24.67" stroke="#2E9E6B" stroke-width="2.52" stroke-linecap="round" fill="none"/>
 <circle cx="-30.00" cy="26.00" r="1.50" fill="#C9874A"/>
 </g>
 <polygon points="1076.61,86.86 1050.30,132.42 997.70,132.42 971.39,86.86 997.70,41.30 1050.30,41.30" fill="#FF2E97" stroke="#00F0FF" stroke-width="1.7"/>

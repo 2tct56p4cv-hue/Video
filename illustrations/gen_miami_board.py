@@ -458,6 +458,53 @@ for c in park:
         t = random.uniform(0, 2*math.pi); rr = random.uniform(0.2, 0.6)*S
         tree(x + rr*math.cos(t), y + rr*math.sin(t), random.uniform(6, 10)*K, random.choice(["#4F9D5D", "#3E8A55", "#6DAA5A"]))
 
+# tennis court in the centre (park hex just above the lake)
+def tennis_court(c):
+    rr = random.Random(77)
+    x, y = center(*c)
+    a(f'<g transform="translate({x:.2f},{y:.2f}) scale({K:.4f})">')
+    hexagon(0, 0, 63, "#6EE0A6")
+    # surround + fence shadow
+    a('<rect x="-50" y="-29" width="100" height="58" rx="4" fill="#000" opacity="0.18" transform="translate(4,5)"/>')
+    a('<rect x="-50" y="-29" width="100" height="58" rx="4" fill="#FF8FB8"/>')
+    # playing surface (doubles court 23.77 x 10.97 m)
+    a('<rect x="-37" y="-17" width="74" height="34" fill="#18BFD6"/>')
+    lines = ('M-37,-17 H37 V17 H-37 Z '            # doubles boundary
+             'M-37,-12.8 H37 M-37,12.8 H37 '       # singles sidelines
+             'M-20,-12.8 V12.8 M20,-12.8 V12.8 '   # service lines
+             'M-20,0 H20 '                         # centre service line
+             'M-37,0 h2 M37,0 h-2')                # centre marks
+    a(f'<path d="{lines}" fill="none" stroke="#fff" stroke-width="1.1"/>')
+    # net with posts
+    a('<line x1="0" y1="-20" x2="0" y2="20" stroke="#000" stroke-opacity="0.25" stroke-width="2" transform="translate(1.5,1.5)"/>')
+    a('<line x1="0" y1="-20" x2="0" y2="20" stroke="#FBF7EE" stroke-width="1.6" stroke-dasharray="1.2 0.8"/>')
+    a('<circle cx="0" cy="-20" r="1.6" fill="#2B0F4C"/><circle cx="0" cy="20" r="1.6" fill="#2B0F4C"/>')
+    # neon fence
+    a('<rect x="-50" y="-29" width="100" height="58" rx="4" fill="none" stroke="#FF2E97" stroke-width="4" opacity="0.35"/>')
+    a('<rect x="-50" y="-29" width="100" height="58" rx="4" fill="none" stroke="#00F0FF" stroke-width="1.2"/>')
+    # floodlights in the corners
+    for fx, fy in [(-50, -29), (50, -29), (-50, 29), (50, 29)]:
+        a(f'<circle cx="{fx}" cy="{fy}" r="6" fill="#FFE600" opacity="0.35"/><circle cx="{fx}" cy="{fy}" r="2.4" fill="#FFF7B0"/>')
+    # two players, seen from above
+    for px, py, shirt in [(-27, 6, "#FFFFFF"), (26, -7, "#FFE600")]:
+        a(f'<ellipse cx="{px+2}" cy="{py+2}" rx="3.4" ry="2.4" fill="#000" opacity="0.25"/>')
+        a(f'<ellipse cx="{px}" cy="{py}" rx="3.4" ry="2.6" fill="{shirt}"/>')
+        a(f'<circle cx="{px}" cy="{py}" r="1.6" fill="#8B5A3C"/>')
+        side = 1 if px < 0 else -1
+        a(f'<line x1="{px}" y1="{py}" x2="{px + 4*side}" y2="{py - 3}" stroke="#2B0F4C" stroke-width="0.9"/>')
+        a(f'<ellipse cx="{px + 5.5*side}" cy="{py - 4}" rx="2" ry="1.4" fill="none" stroke="#2B0F4C" stroke-width="0.8"/>')
+    # ball in flight with motion trail
+    a('<path d="M-18,3 Q-4,-6 8,-4" fill="none" stroke="#F9F871" stroke-width="0.8" stroke-dasharray="1.5 1.5" opacity="0.9"/>')
+    a('<circle cx="9" cy="-4" r="1.5" fill="#F9F871" stroke="#9AA400" stroke-width="0.4"/>')
+    # benches and a palm on each side
+    for bx in (-58, 50):
+        a(f'<rect x="{bx}" y="-5" width="8" height="10" rx="1" fill="#C9874A"/>')
+    a('</g>')
+    for dx in (-0.62, 0.62):
+        palm(x + dx*S, y - 0.62*S, 6.5*K)
+        palm(x + dx*S, y + 0.62*S, 6.5*K)
+tennis_court((0, -1))
+
 # islands: lighthouse, palm island, little villa
 def island(c, kind):
     x, y = center(*c)
