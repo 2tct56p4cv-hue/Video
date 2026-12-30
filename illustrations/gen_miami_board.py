@@ -290,6 +290,11 @@ def take(cond):
     return None
 
 start = min((c for c in water_cells if c[0] == 0), key=lambda c: c[1])
+STARTS = [((0, -R), "#E63946"), ((0, R), "#FFB703"), ((-R, 0), "#3A86FF"), ((R, 0), "#B44CFF")]
+for sc_, _ in STARTS:
+    used.add(sc_)
+    for dq, dr in NB:
+        used.add((sc_[0]+dq, sc_[1]+dr))
 used.add(start)
 for _ in range(2):
     c = take(lambda c: depth.get(c, 0) >= 4 and ring(*c) <= R - 2); c and ship(c, random.uniform(0, 360))
@@ -327,7 +332,128 @@ for c in cells:
 
 city = [c for c in land if c not in park]
 random.shuffle(city)
+
+def t_drivein():
+    hexagon(0, 0, 46, "#2B1F45")
+    a('<path d="M-30,-30 L30,-30 L44,30 L-44,30 Z" fill="#FFFFFF" opacity="0.07"/>')       # projector light
+    a('<rect x="-30" y="-40" width="60" height="9" rx="1.5" fill="#FF2E97" opacity="0.45"/>')
+    a('<rect x="-28" y="-39" width="56" height="7" fill="#F3F6FF"/>')
+    a('<rect x="-28" y="-39" width="56" height="7" fill="none" stroke="#00F0FF" stroke-width="1.2"/>')
+    cols = ["#FF2E97", "#FFFFFF", "#00F0FF", "#FFE600", "#FF7A00", "#B44CFF"]
+    for row, (yy, n) in enumerate([(-18, 5), (-4, 6), (10, 6), (24, 5)]):
+        for i in range(n):
+            xx = (i - (n-1)/2) * 12
+            a(f'<rect x="{xx-3.5:.1f}" y="{yy-5.5}" width="7" height="11" rx="2" fill="{random.choice(cols)}"/>'
+              f'<rect x="{xx-2.5:.1f}" y="{yy-4}" width="5" height="3" rx="0.8" fill="#BFE8F7"/>')
+    hexagon(0, 38, 5, "#FFE600")                                                              # projection booth
+
+def t_hotel():
+    flat_roof(0, 0, 44, "#FF8FB8", h=14)
+    flat_roof(0, 0, 36, "#FFFFFF", h=4)
+    hexagon(0, 0, 21, "#F2B8CF")
+    hexagon(0, 0, 17, "#33D6E6")
+    hexagon(0, 0, 12, "#7FF0F0")
+    a('<path d="M-9,-2 q3,-2 6,0 t6,0 M-3,5 q3,-2 6,0 t6,0" stroke="#fff" stroke-width="1" fill="none"/>')
+    for k in range(6):
+        lx, ly = vtx(0, 0, 28, k, 30)
+        ang = 60*k + 30 + 90
+        a(f'<rect x="{lx-4.5:.1f}" y="{ly-2:.1f}" width="9" height="4" rx="1" fill="{["#FFE600","#FFFFFF","#00F0FF"][k%3]}" transform="rotate({ang} {lx:.1f} {ly:.1f})"/>')
+    for k in (0, 3):
+        ux, uy = vtx(0, 0, 30, k)
+        for j in range(6):
+            poly([(ux, uy), vtx(ux, uy, 6, j), vtx(ux, uy, 6, j+1)], "#FF2E97" if j % 2 else "#FFFFFF")
+
+def t_casino():
+    for ang, col in [(-60, "#00F0FF"), (-120, "#FF2E97"), (200, "#FFE600")]:
+        a(f'<path d="M0,0 L{90*math.cos(math.radians(ang-6)):.0f},{90*math.sin(math.radians(ang-6)):.0f} '
+          f'L{90*math.cos(math.radians(ang+6)):.0f},{90*math.sin(math.radians(ang+6)):.0f} Z" fill="{col}" opacity="0.22"/>')
+    flat_roof(0, 0, 42, "#3A2E7A", h=10)
+    hexagon(0, 0, 34, "#1E1446")
+    for k in range(36):
+        px, py = vtx(0, 0, 40, 0)
+        t = k / 36 * 6
+        kk = int(t); f = t - kk
+        p0, p1 = vtx(0, 0, 39, kk), vtx(0, 0, 39, kk+1)
+        a(f'<circle cx="{p0[0]+(p1[0]-p0[0])*f:.1f}" cy="{p0[1]+(p1[1]-p0[1])*f:.1f}" r="1.5" fill="#FFE600"/>')
+    a('<polygon points="' + hx(0, 0, 22) + '" fill="none" stroke="#FF2E97" stroke-width="4" opacity="0.4"/>')
+    a('<polygon points="' + hx(0, 0, 22) + '" fill="none" stroke="#FF2E97" stroke-width="1.5"/>')
+    a('<path d="M0,-13 L4,-4 L13,-4 L6,2 L9,11 L0,5 L-9,11 L-6,2 L-13,-4 L-4,-4 Z" fill="#FFE600"/>')
+
+def t_amusement():
+    hexagon(0, 0, 47, "#A5EFC8")
+    # roller coaster loop
+    a('<path d="M-38,22 C-40,-10 -20,-40 0,-30 C18,-22 -8,-6 10,4 C30,16 42,-18 30,-34" fill="none" stroke="#2B0F4C" stroke-width="4" opacity="0.3" transform="translate(2,3)"/>')
+    a('<path d="M-38,22 C-40,-10 -20,-40 0,-30 C18,-22 -8,-6 10,4 C30,16 42,-18 30,-34" fill="none" stroke="#FF2E97" stroke-width="3"/>')
+    a('<path d="M-38,22 C-40,-10 -20,-40 0,-30 C18,-22 -8,-6 10,4 C30,16 42,-18 30,-34" fill="none" stroke="#fff" stroke-width="0.8" stroke-dasharray="2 3"/>')
+    for (cx_, cy_) in [(-34, 4), (-22, -30), (14, -16)]:
+        a(f'<rect x="{cx_-3}" y="{cy_-2}" width="6" height="4" rx="1" fill="#FFE600"/>')
+    # ferris wheel
+    wx, wy = 18, 18
+    a(f'<circle cx="{wx+3}" cy="{wy+4}" r="20" fill="#000" opacity="0.15"/>')
+    for k in range(12):
+        t = math.radians(k*30)
+        a(f'<line x1="{wx}" y1="{wy}" x2="{wx+18*math.cos(t):.1f}" y2="{wy+18*math.sin(t):.1f}" stroke="#FBEAF0" stroke-width="1"/>')
+    a(f'<circle cx="{wx}" cy="{wy}" r="18" fill="none" stroke="#00F0FF" stroke-width="2.2"/>')
+    for k in range(12):
+        t = math.radians(k*30)
+        a(f'<circle cx="{wx+19*math.cos(t):.1f}" cy="{wy+19*math.sin(t):.1f}" r="2.8" fill="{["#FF2E97","#FFE600","#B44CFF","#FF7A00"][k%4]}"/>')
+    a(f'<circle cx="{wx}" cy="{wy}" r="3.5" fill="#FF2E97"/>')
+    # carousel
+    for j in range(6):
+        poly([(-20, 26), vtx(-20, 26, 12, j), vtx(-20, 26, 12, j+1)], "#B44CFF" if j % 2 else "#FFFFFF")
+    hexagon(-20, 26, 3, "#FFE600")
+
+def t_diner():
+    hexagon(0, 0, 47, "#3B2E55")
+    for i in range(-3, 4):
+        a(f'<line x1="{i*12}" y1="14" x2="{i*12}" y2="32" stroke="#FBEAF0" stroke-width="1" opacity="0.6"/>')
+    a('<rect x="-34" y="-24" width="68" height="26" rx="13" fill="#000" opacity="0.2" transform="translate(4,5)"/>')
+    a('<rect x="-34" y="-24" width="68" height="26" rx="13" fill="#DDE6EE"/>')
+    a('<rect x="-34" y="-14" width="68" height="6" fill="#FF2E97"/>')
+    a('<rect x="-26" y="-36" width="52" height="11" rx="2" fill="#2B0F4C"/>')
+    a('<text x="0" y="-30" font-family="Arial Black, Arial" font-weight="900" font-size="8.5" fill="#00F0FF" text-anchor="middle" dominant-baseline="central" letter-spacing="1.5">DINER</text>')
+    for i, col in enumerate(["#FF2E97", "#00F0FF", "#FFFFFF", "#FFE600"]):
+        xx = -27 + i*18
+        a(f'<path d="M{xx-5},16 h10 a2,2 0 0 1 2,2 v12 a2,2 0 0 1 -2,2 h-10 a2,2 0 0 1 -2,-2 v-12 a2,2 0 0 1 2,-2 z" fill="{col}"/>'
+          f'<rect x="{xx-4}" y="19" width="8" height="5" rx="1" fill="#2B1F45" opacity="0.7"/>')     # convertibles, top down
+    palm(40, -6, 7); palm(-40, 20, 6)
+
+def t_radio():
+    hexagon(0, 0, 47, "#A5EFC8")
+    for k in range(6):
+        px, py = vtx(0, 0, 40, k, 30)
+        a(f'<line x1="0" y1="0" x2="{px:.1f}" y2="{py:.1f}" stroke="#2B0F4C" stroke-width="0.7" opacity="0.6"/>')
+        a(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="1.6" fill="#7D8597"/>')
+    a('<line x1="0" y1="0" x2="34" y2="20" stroke="#000" stroke-width="5" opacity="0.15"/>')      # long shadow
+    for r in (14, 9, 4):
+        a(f'<polygon points="{hx(0, 0, r)}" fill="none" stroke="#FF2E97" stroke-width="1.4"/>')
+    for k in range(6):
+        px, py = vtx(0, 0, 14, k)
+        a(f'<line x1="0" y1="0" x2="{px:.1f}" y2="{py:.1f}" stroke="#FFFFFF" stroke-width="1"/>')
+    a('<circle cx="0" cy="0" r="7" fill="#FF2E97" opacity="0.35"/><circle cx="0" cy="0" r="2.6" fill="#FF2E97"/>')
+    flat_roof(-26, 22, 10, "#DDE6EE", h=3)
+
+def t_museum():
+    t_dome()
+    for (sx_, sy_) in [(-38, 26), (38, 26), (0, 44)]:
+        a(f'<rect x="{sx_-4}" y="{sy_-4}" width="8" height="8" rx="1" fill="#E9C3D3"/>'
+          f'<circle cx="{sx_}" cy="{sy_}" r="2.6" fill="#FFFFFF"/>')
+
+def t_lookout():
+    hexagon(0, 0, 47, "#A5EFC8")
+    hexagon(22, 26, 16, "#000", 'opacity="0.18"')       # tall shadow
+    a('<line x1="0" y1="0" x2="22" y2="26" stroke="#000" stroke-width="10" opacity="0.15"/>')
+    pyramid(0, 0, 16, "#C3A6FF", h=3, cap=False)
+    hexagon(0, 0, 11, "#5EDFFF")
+    hexagon(0, 0, 6, "#FFFFFF")
+    for k in range(6):
+        px, py = vtx(0, 0, 13.5, k, 30)
+        a(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="1.2" fill="{["#FF2E97","#2B0F4C","#FFE600"][k%3]}"/>')
+    palm(-32, -16, 7); palm(30, -22, 6)
+
 forced = {city[0]: t_stadium, city[1]: t_dome, city[2]: t_market, city[3]: t_plaza, city[4]: t_dome, city[5]: t_market}
+forced.update({city[6]: t_drivein, city[7]: t_hotel, city[8]: t_casino, city[9]: t_amusement,
+               city[10]: t_diner, city[11]: t_radio, city[12]: t_museum, city[13]: t_lookout, city[14]: t_hotel})
 
 def canal(c):
     x, y = center(*c)
@@ -505,6 +631,134 @@ def tennis_court(c):
         palm(x + dx*S, y + 0.62*S, 6.5*K)
 tennis_court((0, -1))
 
+
+# ======== extras on the water ========
+def marina(c):
+    land_dir = next(((dq, dr) for dq, dr in NB if zone.get((c[0]+dq, c[1]+dr)) == "land"), (0, 1))
+    x, y = center(*c); lx, ly = center(c[0]+land_dir[0], c[1]+land_dir[1])
+    ang = math.degrees(math.atan2(ly - y, lx - x))
+    a(f'<g transform="translate({x:.1f},{y:.1f}) rotate({ang:.0f}) scale({K:.3f})">')
+    a('<rect x="-40" y="-3.5" width="96" height="7" fill="#B07A4F"/>')
+    for xx in (-30, -10, 10):
+        a(f'<rect x="{xx-2}" y="-26" width="4" height="52" fill="#B07A4F"/>')
+    for xx, yy, col in [(-38, -16, "#FFFFFF"), (-22, 16, "#FFFFFF"), (-2, -16, "#F3F6FF"), (-18, -16, "#FFFFFF"), (2, 16, "#FFFFFF")]:
+        a(f'<g transform="translate({xx},{yy})"><path d="M-6,-7 q6,-6 12,0 v12 q-6,4 -12,0 z" fill="#000" opacity="0.18" transform="translate(2,2)"/>'
+          f'<path d="M-6,-7 q6,-6 12,0 v12 q-6,4 -12,0 z" fill="{col}"/><rect x="-3.5" y="-3" width="7" height="6" rx="1.5" fill="{random.choice(["#00F0FF","#FF2E97","#2B0F4C"])}"/></g>')
+    a('</g>')
+
+def cruise_ship(c, rot):
+    a(at(c, rot=rot, sc=1.35))
+    a('<path d="M-62,0 C-90,-2 -120,-12 -150,-18 M-62,0 C-90,2 -120,12 -150,18" stroke="#fff" stroke-width="3" fill="none" opacity="0.6"/>')
+    a('<path d="M-60,-16 h92 q30,0 40,16 q-10,16 -40,16 h-92 z" fill="#000" opacity="0.2" transform="translate(5,6)"/>')
+    a('<path d="M-60,-16 h92 q30,0 40,16 q-10,16 -40,16 h-92 z" fill="#FFFFFF"/>')
+    a('<path d="M-56,-12 h86 q22,0 30,12 q-8,12 -30,12 h-86 z" fill="#E8F4FA"/>')
+    for i in range(7):
+        a(f'<rect x="{-52 + i*12}" y="-13.5" width="8" height="2.5" fill="#33D6E6"/><rect x="{-52 + i*12}" y="11" width="8" height="2.5" fill="#33D6E6"/>')
+    a('<rect x="-30" y="-6" width="18" height="12" rx="3" fill="#33D6E6" stroke="#fff" stroke-width="1"/>')
+    a('<rect x="-6" y="-5" width="8" height="10" rx="1.5" fill="#FF2E97"/><rect x="6" y="-5" width="8" height="10" rx="1.5" fill="#FF2E97"/>')
+    a('<rect x="24" y="-8" width="14" height="16" rx="3" fill="#2B0F4C"/><rect x="27" y="-5" width="8" height="10" rx="1" fill="#00F0FF"/></g>')
+
+def floating_bar(c):
+    a(at(c))
+    hexagon(0, 0, 26, "#00F0FF", 'opacity="0.25"')
+    hexagon(0, 0, 20, "#C9874A")
+    hexagon(0, 0, 16, "#E0A86A")
+    for k in range(6):
+        px, py = vtx(0, 0, 13, k, 30)
+        a(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2" fill="{["#FF2E97","#FFE600","#00F0FF"][k%3]}"/>')
+    for j in range(6):
+        poly([(0, 0), vtx(0, 0, 9, j), vtx(0, 0, 9, j+1)], "#FF2E97" if j % 2 else "#FFFFFF")
+    a('<polygon points="' + hx(0, 0, 21) + '" fill="none" stroke="#FF2E97" stroke-width="1.2"/></g>')
+
+def seaplane(c, rot):
+    a(at(c, rot=rot))
+    a('<g opacity="0.18" transform="translate(6,8)"><rect x="-22" y="-3" width="44" height="6" rx="3"/><rect x="-4" y="-30" width="10" height="60" rx="3"/></g>')
+    a('<rect x="-10" y="-14" width="22" height="4" rx="2" fill="#FFFFFF"/><rect x="-10" y="10" width="22" height="4" rx="2" fill="#FFFFFF"/>')   # floats
+    a('<rect x="-24" y="-3.5" width="48" height="7" rx="3.5" fill="#FFE600"/>')
+    a('<rect x="-4" y="-30" width="10" height="60" rx="3" fill="#FFE600"/><rect x="-4" y="-30" width="10" height="5" fill="#FF2E97"/><rect x="-4" y="25" width="10" height="5" fill="#FF2E97"/>')
+    a('<rect x="-24" y="-10" width="6" height="20" rx="2" fill="#FFE600"/>')
+    a('<rect x="10" y="-2.5" width="8" height="5" rx="2" fill="#00B4D8"/>')
+    a('<line x1="25" y1="-9" x2="25" y2="9" stroke="#2B0F4C" stroke-width="1.6"/></g>')
+
+def shipwreck(c):
+    a(at(c, rot=random.uniform(0, 360)))
+    a('<g opacity="0.42"><path d="M-34,0 q0,-14 16,-14 h34 l18,14 l-18,14 h-34 q-16,0 -16,-14 z" fill="#5A3A22"/>'
+      '<path d="M-26,-9 h40 M-26,9 h40 M-26,0 h46" stroke="#3B2414" stroke-width="2"/>'
+      '<line x1="-6" y1="-14" x2="20" y2="-30" stroke="#3B2414" stroke-width="3"/></g>')
+    for _ in range(5):
+        fx, fy = random.uniform(-20, 20), random.uniform(-18, 18)
+        a(f'<path d="M{fx-4:.1f},{fy:.1f} q4,-3 8,0 q-4,3 -8,0 z M{fx-4:.1f},{fy:.1f} l-3,-2 v4 z" fill="#FFE600" opacity="0.85"/>')
+    a('</g>')
+
+def water_skier(c, rot):
+    a(at(c, rot=rot))
+    a('<path d="M20,0 C-10,-2 -40,-12 -70,-20 M20,0 C-10,2 -40,12 -70,20" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.7"/>')
+    a('<path d="M20,-7 h22 q12,0 16,7 q-4,7 -16,7 h-22 z" fill="#FF2E97"/><rect x="26" y="-4" width="10" height="8" rx="2" fill="#FFFFFF"/>')
+    a('<line x1="20" y1="0" x2="-22" y2="0" stroke="#FFFFFF" stroke-width="0.8"/>')
+    a('<path d="M-24,0 C-40,-3 -54,-8 -66,-12 M-24,0 C-40,3 -54,8 -66,12" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.8"/>')
+    a('<rect x="-30" y="-6" width="10" height="2.5" rx="1" fill="#FFE600"/><rect x="-30" y="3.5" width="10" height="2.5" rx="1" fill="#FFE600"/>')
+    a('<circle cx="-24" cy="0" r="3.2" fill="#00F0FF"/><circle cx="-24" cy="0" r="1.6" fill="#8B5A3C"/></g>')
+
+def firework(x, y, r, col):
+    for k in range(16):
+        t = math.radians(k * 22.5)
+        a(f'<line x1="{x + r*0.25*math.cos(t):.1f}" y1="{y + r*0.25*math.sin(t):.1f}" x2="{x + r*math.cos(t):.1f}" y2="{y + r*math.sin(t):.1f}" '
+          f'stroke="{col}" stroke-width="{1.4*K:.2f}" stroke-linecap="round" opacity="0.9"/>')
+        a(f'<circle cx="{x + r*1.08*math.cos(t):.1f}" cy="{y + r*1.08*math.sin(t):.1f}" r="{1.4*K:.2f}" fill="#fff"/>')
+    a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r*0.9:.1f}" fill="{col}" opacity="0.12"/>')
+
+def treasure(c):
+    x, y = center(*c)
+    a(f'<polygon points="{hx(x, y, S*0.9)}" fill="none" stroke="#FFE600" stroke-width="{2.4*K:.1f}" stroke-dasharray="{5*K:.1f} {3*K:.1f}"/>')
+    a(f'<g transform="translate({x:.1f},{y:.1f}) scale({K:.3f})">'
+      '<rect x="-15" y="-7" width="30" height="20" rx="2" fill="#000" opacity="0.2" transform="translate(3,4)"/>'
+      '<rect x="-15" y="-7" width="30" height="20" rx="2" fill="#8B5A2B"/>'
+      '<path d="M-15,-7 q15,-14 30,0 z" fill="#A86B34"/><rect x="-15" y="-2" width="30" height="3" fill="#FFD23F"/>'
+      '<rect x="-3" y="-4" width="6" height="7" rx="1" fill="#FFD23F"/>'
+      '<circle cx="-9" cy="-9" r="2.4" fill="#FFE600"/><circle cx="8" cy="-10" r="2.4" fill="#FFE600"/><circle cx="0" cy="-12" r="2.4" fill="#FFE600"/></g>')
+
+def whirlpool(c):
+    x, y = center(*c)
+    a(f'<polygon points="{hx(x, y, S*0.9)}" fill="#0B2A5E" opacity="0.35"/>')
+    pts = []
+    for i in range(80):
+        t = i / 80 * 4 * math.pi
+        rr = S * 0.75 * (1 - i / 85)
+        pts.append(f"{x + rr*math.cos(t):.1f},{y + rr*math.sin(t):.1f}")
+    a(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#C6F8EC" stroke-width="{2.2*K:.1f}" opacity="0.85"/>')
+    a(f'<polygon points="{hx(x, y, S*0.9)}" fill="none" stroke="#FF2E97" stroke-width="{2*K:.1f}"/>')
+
+coast_water = [c for c in water_cells if depth.get(c) == 1]
+for _ in range(2):
+    c = take(lambda c: depth.get(c) == 1); c and marina(c)
+c = take(lambda c: 3 <= depth.get(c, 0) and ring(*c) <= R - 2); c and cruise_ship(c, random.uniform(0, 360))
+for _ in range(2):
+    c = take(lambda c: 1 <= depth.get(c, 0) <= 3); c and floating_bar(c)
+isl_near = lambda c: any(abs(c[0]-i[0]) + abs(c[1]-i[1]) <= 3 for i in islands)
+c = take(lambda c: isl_near(c) and depth.get(c, 0) >= 1); c and seaplane(c, random.uniform(0, 360))
+for _ in range(2):
+    c = take(lambda c: depth.get(c) in (1, 2)); c and shipwreck(c)
+c = take(lambda c: 2 <= depth.get(c, 0) <= 4); c and water_skier(c, random.uniform(0, 360))
+for _ in range(3):
+    c = take(lambda c: 3 <= depth.get(c, 0) and ring(*c) <= R - 1); c and treasure(c)
+for _ in range(3):
+    c = take(lambda c: 3 <= depth.get(c, 0) and ring(*c) <= R - 1); c and whirlpool(c)
+# fireworks over the bay
+for _ in range(3):
+    c = take(lambda c: 2 <= depth.get(c, 0) <= 3)
+    if c:
+        x, y = center(*c)
+        firework(x, y, S * random.uniform(0.6, 0.85), random.choice(["#FF2E97", "#00F0FF", "#FFE600", "#B44CFF"]))
+
+# flamingos by the lake in the central park
+for ang in (15, 75, 135, 195):
+    t = math.radians(ang)
+    fx, fy = CX + 52*K*math.cos(t), CY + 52*K*math.sin(t)
+    a(f'<g transform="translate({fx:.1f},{fy:.1f}) rotate({ang + 90}) scale({K:.3f})">'
+      '<ellipse cx="2" cy="3" rx="6" ry="4" fill="#000" opacity="0.15"/>'
+      '<ellipse cx="0" cy="0" rx="6" ry="4" fill="#FF6FA5"/><path d="M4,-1 q6,-2 6,-7" stroke="#FF6FA5" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      '<circle cx="10" cy="-8" r="2" fill="#FF8FB8"/><path d="M11.5,-8 l3,1" stroke="#2B0F4C" stroke-width="1.2"/></g>')
+
 # islands: lighthouse, palm island, little villa
 def island(c, kind):
     x, y = center(*c)
@@ -539,10 +793,12 @@ def pawn(x, y, col):
       f'<ellipse cx="5" cy="26" rx="24" ry="8" fill="#000" opacity="0.2"/>'
       f'<path d="M-20,24 Q-20,4 -8,-2 A14,14 0 1 1 8,-2 Q20,4 20,24 Z" fill="{col}" stroke="#2B2D42" stroke-width="4"/>'
       f'<circle cx="-4" cy="-19" r="4" fill="#fff" opacity="0.6"/></g>')
-sx, sy = center(*start)
-a(f'<polygon points="{hx(sx, sy, S - 1.5)}" fill="#FF2E97" stroke="#00F0FF" stroke-width="{2*K:.1f}"/>')
-a(f'<text x="{sx:.1f}" y="{sy - 27*K:.1f}" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="{17*K:.1f}" fill="#fff" text-anchor="middle" dominant-baseline="central">START</text>')
-pawn(sx - 19*K, sy + 10*K, "#E63946"); pawn(sx + 19*K, sy + 10*K, "#FFB703")
+for sc_, col in STARTS:
+    sx, sy = center(*sc_)
+    a(f'<polygon points="{hx(sx, sy, S - 1.5)}" fill="{mix(col, "#1b1b2f", 0.45)}" stroke="{col}" stroke-width="{3*K:.1f}"/>')
+    a(f'<polygon points="{hx(sx, sy, S + 2*K)}" fill="none" stroke="{col}" stroke-width="{5*K:.1f}" opacity="0.4"/>')
+    a(f'<text x="{sx:.1f}" y="{sy - 26*K:.1f}" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="{15*K:.1f}" fill="#fff" text-anchor="middle" dominant-baseline="central">START</text>')
+    pawn(sx, sy + 8*K, col)
 
 # seams between the six wooden pieces + outline
 seam, rim = [], []
